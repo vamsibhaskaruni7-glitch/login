@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login – MixCertificate</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .page {
+    display: flex;
+    width: 860px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* LEFT */
+  .left { padding: 48px 40px; flex: 1; }
+
+  .logo { display: flex; align-items: center; gap: 8px; margin-bottom: 36px; }
+  .logo-box {
+    width: 34px; height: 34px;
+    background: #1a3ecf;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-name { font-size: 16px; font-weight: bold; }
+
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #888; margin-bottom: 28px; }
+
+  label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #333; }
+
+  .field { margin-bottom: 16px; }
+
+  .label-row { display: flex; justify-content: space-between; }
+  .label-row a { font-size: 12px; color: #1a3ecf; text-decoration: none; }
+
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-top: 5px;
+    outline: none;
+  }
+  input:focus { border-color: #1a3ecf; }
+
+  .captcha {
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 18px;
+    font-size: 13px; color: #555;
+  }
+  .captcha input { width: auto; margin: 0; }
+
+  .btn-login {
+    width: 100%; padding: 12px;
+    background: #1a3ecf; color: white;
+    border: none; border-radius: 6px;
+    font-size: 15px; font-weight: bold;
+    cursor: pointer; margin-bottom: 16px;
+  }
+  .btn-login:hover { background: #1432b0; }
+
+  .divider {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #aaa;
+    margin-bottom: 12px;
+  }
+  .divider hr { flex: 1; border: none; border-top: 1px solid #eee; }
+
+  .btn-social {
+    width: 100%; padding: 10px;
+    background: white; border: 1px solid #ddd;
+    border-radius: 6px; font-size: 13px;
+    cursor: pointer; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-social:hover { background: #f7f7f7; }
+
+  .signup { text-align: center; font-size: 13px; color: #888; margin-top: 20px; }
+  .signup a { color: #1a3ecf; text-decoration: none; font-weight: bold; }
+
+  /* RIGHT */
+  .right {
+    width: 360px;
+    background: #1a3ecf;
+    padding: 48px 36px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .quote-mark { font-size: 60px; color: rgba(255,255,255,0.3); line-height: 1; margin-bottom: 12px; }
+  blockquote { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.9); font-style: italic; margin-bottom: 24px; }
+
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 14px;
+  }
+  .reviewer-name { font-size: 14px; font-weight: bold; }
+  .reviewer-role { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+  .dots { display: flex; gap: 6px; margin-top: 28px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+  .dot.active { background: white; }
+
+  @media (max-width: 680px) {
+    .right { display: none; }
+    .page { width: 100%; margin: 16px; border-radius: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- LEFT: FORM -->
+  <div class="left">
+
+    <div class="logo">
+      <div class="logo-box">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-name">MixCertificate</span>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to continue to MixCertificate.</p>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="password">Password</label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <input type="password" id="password" placeholder="Enter your password">
+    </div>
+
+    <div class="captcha">
+      <input type="checkbox"> I'm not a robot
+    </div>
+
+    <button class="btn-login">Log In</button>
+
+    <div class="divider">
+      <hr> or continue with <hr>
+    </div>
+
+    <button class="btn-social">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none">
+        <path d="M17.64 9.2a10.4 10.4 0 00-.16-1.84H9v3.48h4.84a4.14 4.14 0 01-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z" fill="#4285F4"/>
+        <path d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.97v2.34A8.99 8.99 0 009 18z" fill="#34A853"/>
+        <path d="M3.97 10.72A5.41 5.41 0 013.68 9c0-.6.1-1.17.29-1.72V4.94H.97A9 9 0 000 9c0 1.45.35 2.82.97 4.06l3-2.34z" fill="#FBBC05"/>
+        <path d="M9 3.58c1.32 0 2.5.45 3.44 1.34l2.58-2.58C13.46.89 11.43 0 9 0A8.99 8.99 0 00.97 4.94l3 2.34C4.68 5.16 6.66 3.58 9 3.58z" fill="#EA4335"/>
+      </svg>
+      Sign in with Google
+    </button>
+
+    <button class="btn-social">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none">
+        <rect width="8.5" height="8.5" fill="#F25022"/>
+        <rect x="9.5" width="8.5" height="8.5" fill="#7FBA00"/>
+        <rect y="9.5" width="8.5" height="8.5" fill="#00A4EF"/>
+        <rect x="9.5" y="9.5" width="8.5" height="8.5" fill="#FFB900"/>
+      </svg>
+      Sign in with Microsoft
+    </button>
+
+    <p class="signup">Don't have an account? <a href="#">Sign up now</a></p>
+
+  </div>
+
+  <!-- RIGHT: TESTIMONIAL -->
+  <div class="right">
+    <div class="quote-mark">"</div>
+    <blockquote>
+      The entire workflow feels effortless with MixCertificate. From creating clean and professional certificate designs to generating them in bulk and sharing them instantly, everything is streamlined in one platform.
+    </blockquote>
+    <div class="reviewer">
+      <div class="avatar">JB</div>
+      <div>
+        <div class="reviewer-name">Jenna Blake</div>
+        <div class="reviewer-role">Corporate Trainer</div>
+      </div>
+    </div>
+    <div class="dots">
+      <div class="dot"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
